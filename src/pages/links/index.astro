@@ -1,0 +1,32 @@
+---
+import { getEntry, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { PAGES } from "../../config";
+
+if (PAGES.links?.isActive === false) {
+    return Astro.redirect("/404");
+}
+
+const linksEntry = await getEntry("links", "links");
+if (!linksEntry) {
+    throw new Error(
+        "Links content not found. Please ensure src/content/links.md exists.",
+    );
+}
+
+const { Content } = await render(linksEntry);
+const { title, subtitle } = linksEntry.data;
+---
+
+<BaseLayout title={title}>
+    <header class="page-header">
+        <h1 class="page-title">{title}</h1>
+        {subtitle && <p class="page-subtitle">{subtitle}</p>}
+    </header>
+
+    <div class="container-narrow">
+        <div class="prose max-w-none">
+            <Content />
+        </div>
+    </div>
+</BaseLayout>

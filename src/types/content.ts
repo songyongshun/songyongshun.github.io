@@ -60,3 +60,7 @@ export interface Teaching extends BasePage {
   institution?: string;
   external_url?: string;
 }
+
+export interface Links extends BasePage {
+  subtitle?: string;
+}

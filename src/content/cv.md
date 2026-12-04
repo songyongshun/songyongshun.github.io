@@ -1,32 +1,36 @@
 ---
-name: "Claude Shannon"
-title: "Mathematician and Electrical Engineer"
+name: "宋永顺"
+title: "My Career"
 experience:
-  - role: "Research Mathematician"
-    institution: "Bell Telephone Laboratories"
-    period: "1941 - 1972"
-    description: "Conducted groundbreaking research in information theory, cryptography, and digital computing."
-  - role: "Professor of Electrical Engineering"
-    institution: "MIT"
-    period: "1958 - 1978"
-    description: "Taught courses in information theory, switching theory, and mathematical foundations of computing."
+  - role: "讲师"
+    institution: "常州工业职业技术学院"
+    period: "2025.8-至今"
+    description: "教授课程: 《Linux管理》《Matlab建模与数据分析》《高级编程技巧》，研究方向: 磁场对生物分子影响的分子动力学模拟研究，所在教研室：信息工程学院智能网联汽车技术教研室"
+  - role: "讲师"
+    institution: "华东理工大学"
+    period: "2020.6-2025.6"
+    description: "教授课程: 《数学物理方法》《大学物理实验》，研究方向: 离子与生物分子相互作用的分子动力学模拟研究，所在系：物理学院应用物理系"
+  - role: "Postdoctoral Researcher"
+    institution: "中国科学院上海应用物理研究所"
+    period: "2017.8-2020.5"
+    description: "研究方向: 离子与生物分子相互作用的分子动力学模拟研究，所在课题组: 水科学与技术研究室，合作导师: Haiping Fang"
 education:
-  - degree: "PhD in Mathematics"
-    institution: "MIT"
-    period: "1936 - 1940"
-    thesis: "An Algebra for Theoretical Genetics"
-    description: "Developed mathematical foundations for genetic inheritance."
-  - degree: "Bachelor of Science in Electrical Engineering"
-    institution: "University of Michigan"
-    period: "1932 - 1936"
+  - degree: "Ph.D"
+    institution: "中国科学院大学物理学院"
+    period: "2017"
+    thesis: ""
+    description: ""
+  - degree: "B.S."
+    institution: "河北大学物理科学与技术学院"
+    period: "2011"
+    thesis: ""
+    description: ""
 ---
 
 ## Skills
-- Information Theory
-- Mathematics
-- Electrical Engineering
-- Cryptography
-- Computer Science
+- 分子动力学模拟
+- Linux管理
+- Matlab建模与数据分析
+- 高级编程技巧
 
 ## Biographical Summary
-Extra biographical notes or a summary can go here.

@@ -95,6 +95,14 @@ const cv = defineCollection({
     }),
 });
 
+const links = defineCollection({
+    loader: glob({ pattern: "links.md", base: "./src/content" }),
+    schema: z.object({
+        title: z.string(),
+        subtitle: z.string().optional(),
+    }),
+});
+
 export const collections = {
     'publications': publications,
     'talks': talks,
@@ -103,4 +111,5 @@ export const collections = {
     'projects': projects,
     'cv': cv,
     'teaching': teaching,
+    'links': links,
 };

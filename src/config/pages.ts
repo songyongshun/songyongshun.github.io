@@ -41,4 +41,9 @@ export const PAGES: PagesConfig = {
         subtitle: "Academic and professional history.",
         isActive: true,
     },
+    links: {
+        title: "Links",
+        subtitle: "常用站点导航，按分类整理",
+        isActive: true,
+    },
 };
