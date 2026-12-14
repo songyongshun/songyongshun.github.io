@@ -1,0 +1,28 @@
+---
+import { getCollection } from "astro:content";
+import BaseListing from "../../layouts/BaseListing.astro";
+import { SITE, PAGES } from "../../config";
+
+if (PAGES.share?.isActive === false) {
+    return Astro.redirect("/404");
+}
+
+export async function getStaticPaths({ paginate }: any) {
+    if (PAGES.share?.isActive === false) return [];
+    const shares = await getCollection("share");
+    const sortedShares = shares.sort(
+        (a: any, b: any) => new Date(b.data.date || 0).getTime() - new Date(a.data.date || 0).getTime(),
+    );
+
+    return paginate(sortedShares, { pageSize: SITE.postPerPage });
+}
+
+const { page } = Astro.props;
+---
+
+<BaseListing
+    collection="share"
+    title={PAGES.share.title}
+    subtitle={PAGES.share.subtitle}
+    page={page}
+/>

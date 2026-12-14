@@ -1,0 +1,70 @@
+---
+import { getCollection } from "astro:content";
+import BaseDetail from "../../layouts/BaseDetail.astro";
+import ShareButtons from "../../components/ui/ShareButtons.astro";
+import { getReadingTime } from "../../utils/readingTime";
+import { PAGES, SITE } from "../../config";
+
+if (PAGES.share?.isActive === false) {
+    return Astro.redirect("/404");
+}
+
+export async function getStaticPaths() {
+    if (PAGES.share?.isActive === false) return [];
+    const shares = await getCollection("share");
+    const sortedShares = shares.sort(
+        (a: any, b: any) => new Date(b.data.date || 0).getTime() - new Date(a.data.date || 0).getTime(),
+    );
+
+    return sortedShares.map((share, i) => ({
+        params: { id: share.id },
+        props: {
+            share,
+            prevShare: i > 0 ? sortedShares[i - 1] : null,
+            nextShare: i < sortedShares.length - 1 ? sortedShares[i + 1] : null,
+        },
+    }));
+}
+
+const { share, prevShare, nextShare } = Astro.props;
+const readingTime = `${getReadingTime(share.body || "")} min read`;
+const shareUrl = new URL(`/share/${share.id}`, SITE.website).href;
+---
+
+<BaseDetail collection="share" id={share.id} readingTime={readingTime}>
+    <nav
+        slot="footer"
+        class="post-navigation container-narrow flex justify-between mt-24 pt-12 gap-8"
+    >
+        {prevShare && (
+            <a
+                href={`/share/${prevShare.id}`}
+                class="nav-prev flex flex-col group max-w-[45%] no-underline"
+            >
+                <span class="nav-label text-[0.8rem] uppercase tracking-wider opacity-75 font-bold mb-2">
+                    Previous Share
+                </span>
+                <span class="nav-title text-lg font-semibold text-foreground group-hover:text-accent transition-colors duration-200 leading-snug">
+                    {prevShare.data.title}
+                </span>
+            </a>
+        )}
+        <div class="nav-spacer flex-1"></div>
+        {nextShare && (
+            <a
+                href={`/share/${nextShare.id}`}
+                class="nav-next flex flex-col items-end text-right group max-w-[45%] no-underline"
+            >
+                <span class="nav-label text-[0.8rem] uppercase tracking-wider opacity-75 font-bold mb-2">
+                    Next Share
+                </span>
+                <span class="nav-title text-lg font-semibold text-foreground group-hover:text-accent transition-colors duration-200 leading-snug">
+                    {nextShare.data.title}
+                </span>
+            </a>
+        )}
+    </nav>
+    <div slot="share" class="container-narrow">
+        <ShareButtons title={share.data.title} url={shareUrl} description={share.data.description} />
+    </div>
+</BaseDetail>

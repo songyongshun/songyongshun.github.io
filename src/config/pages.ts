@@ -46,4 +46,9 @@ export const PAGES: PagesConfig = {
         subtitle: "常用站点导航，按分类整理",
         isActive: true,
     },
+    share: {
+        title: "Share",
+        subtitle: "个人分享的博文和笔记",
+        isActive: true,
+    },
 };

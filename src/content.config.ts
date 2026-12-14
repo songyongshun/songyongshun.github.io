@@ -103,6 +103,19 @@ const links = defineCollection({
     }),
 });
 
+const share = defineCollection({
+    loader: glob({ pattern: "**/*.md", base: "./src/content/share" }),
+    schema: z.object({
+        title: z.string(),
+        date: z.string().optional(),
+        description: z.string().optional(),
+        author: z.string().optional(),
+        tags: z.array(z.string()).optional(),
+        external_url: z.string().optional(),
+        image: z.string().optional(),
+    }),
+});
+
 export const collections = {
     'publications': publications,
     'talks': talks,
@@ -112,4 +125,5 @@ export const collections = {
     'cv': cv,
     'teaching': teaching,
     'links': links,
+    'share': share,
 };
