@@ -2,7 +2,7 @@
 title: "Symbolic Analysis of Relay and Switching Circuits"
 date: "1937-10-01"
 description: "My master's thesis that applied Boolean algebra to electrical circuits, laying the groundwork for digital computing and modern computer science."
-author: "Claude Shannon"
+author: "Yongshun Song"
 tags:
   - "Digital Computing"
   - "Boolean Algebra"
